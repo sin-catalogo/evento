@@ -329,3 +329,12 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
 @media(max-width:480px) { .hero-art { width: min(270px,80vw); } .brand-statement { font-size: 1.5rem; margin-top: .25rem; } .hero h1 { font-size: clamp(2.6rem,11vw,3.4rem); line-height: 1; } .hero .eyebrow { font-size: .65rem; line-height: 1.8; } .hero .intro { line-height: 1.7; margin-top: 1rem; } .hero-button { width: 100%; padding: 1rem; line-height: 1.5; } .proposal-card > img { height: 320px; } .contact .button { width: 100%; line-height: 1.6; } }
 
 .proposal-card > img.food-drinks-photo { object-fit: contain; background: var(--paper); }
+
+/* Enlace a la carta de productos (Carta Online) */
+.nav-links { display: flex; align-items: center; gap: 1.4rem; }
+.nav-link-strong { padding: .55rem .9rem; background: var(--olive-dark); color: var(--paper); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.proposal-copy .button-light { margin-top: .6rem; background: var(--paper); color: var(--olive-dark); }
+@media (max-width: 520px) { .nav-links { gap: .7rem; } .nav-link-strong { padding: .45rem .6rem; } .hero-actions .button { width: 100%; } }
+@media (max-width: 900px) { .hero-actions { justify-content: center; } }
+@media (max-width: 520px) { .nav-links .nav-link:not(.nav-link-strong) { display: none; } .nav-link-strong { white-space: nowrap; } }
