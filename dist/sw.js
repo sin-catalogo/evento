@@ -1,18 +1,10 @@
-const CACHE = 'sin-catalogo-v1';
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'styles.css', 'icon-192.png', 'icon-512.png'])));
-  self.skipWaiting();
-});
+// La página se mudó a https://sin-catalogo.github.io/ : este service worker se borra solo.
+self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
-  self.clients.claim();
-});
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then(r => {
-    if (r.ok && new URL(e.request.url).origin === location.origin) {
-      const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy));
-    }
-    return r;
-  }).catch(() => caches.match(e.request)));
+  e.waitUntil(
+    caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k))))
+      .then(() => self.registration.unregister())
+      .then(() => self.clients.matchAll())
+      .then(cs => cs.forEach(c => c.navigate(c.url)))
+  );
 });
