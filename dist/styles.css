@@ -159,6 +159,8 @@ h2 em { color: #d2ba7a; font-weight: 400; }
 .sponsor-card.sponsor-card-conscientemente img { width: 82%; height: 82%; }
 .sponsor-card.sponsor-card-humus img { width: 82%; height: 82%; }
 .sponsor-card.sponsor-card-sincatalogo img { width: 88%; height: 88%; }
+.sponsor-card-uskaer { background: #000; }
+.sponsor-card.sponsor-card-uskaer img { width: 88%; height: 88%; }
 .sponsor-card img.sponsor-logo-maincal { filter: brightness(0) saturate(100%); }
 
 .location {
